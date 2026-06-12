@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Portfolio – Remote Admin Specialist</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --ink: #1a1a2e;
+      --cream: #f5f0e8;
+      --warm: #e8dcc8;
+      --accent: #c8702a;
+      --accent2: #2a6b8a;
+      --muted: #7a7060;
+      --card: #ffffff;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--cream);
+      color: var(--ink);
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 1.2rem 3rem;
+      background: rgba(245,240,232,0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--warm);
+    }
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem; font-weight: 700; color: var(--accent);
+      letter-spacing: 0.02em;
+    }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a {
+      text-decoration: none; color: var(--ink); font-size: 0.85rem;
+      font-weight: 500; letter-spacing: 0.05em; text-transform: uppercase;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--accent); }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: grid; grid-template-columns: 1fr 1fr;
+      align-items: center;
+      padding: 8rem 3rem 4rem;
+      gap: 4rem;
+      position: relative;
+    }
+    .hero::before {
+      content: '';
+      position: absolute; top: 0; right: 0;
+      width: 45%; height: 100%;
+      background: var(--warm);
+      z-index: 0;
+    }
+    .hero-text { position: relative; z-index: 1; }
+    .hero-tag {
+      display: inline-block;
+      font-size: 0.75rem; font-weight: 500; letter-spacing: 0.12em;
+      text-transform: uppercase; color: var(--accent);
+      border: 1px solid var(--accent); padding: 0.3rem 0.8rem;
+      margin-bottom: 1.5rem;
+      animation: fadeUp 0.6s ease both;
+    }
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.8rem, 5vw, 4.5rem);
+      line-height: 1.1; font-weight: 900;
+      margin-bottom: 1.5rem;
+      animation: fadeUp 0.6s 0.1s ease both;
+    }
+    .hero h1 span { color: var(--accent); }
+    .hero p {
+      font-size: 1.05rem; color: var(--muted); line-height: 1.8;
+      max-width: 480px; margin-bottom: 2.5rem;
+      animation: fadeUp 0.6s 0.2s ease both;
+    }
+    .hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; animation: fadeUp 0.6s 0.3s ease both; }
+    .btn {
+      padding: 0.85rem 2rem; font-size: 0.9rem; font-weight: 500;
+      text-decoration: none; border-radius: 2px; transition: all 0.2s;
+      cursor: pointer; border: none;
+    }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-primary:hover { background: #a85a1e; }
+    .btn-outline { background: transparent; color: var(--ink); border: 1.5px solid var(--ink); }
+    .btn-outline:hover { background: var(--ink); color: var(--cream); }
+
+    .hero-visual {
+      position: relative; z-index: 1;
+      display: flex; flex-direction: column; gap: 1rem;
+      animation: fadeUp 0.6s 0.4s ease both;
+    }
+    .stat-card {
+      background: var(--card); padding: 1.4rem 1.8rem;
+      border-left: 4px solid var(--accent);
+      box-shadow: 4px 4px 0 var(--warm);
+    }
+    .stat-card:nth-child(2) { border-color: var(--accent2); margin-left: 2rem; }
+    .stat-card:nth-child(3) { border-color: #8a5a2a; margin-left: 1rem; }
+    .stat-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem; font-weight: 900; color: var(--accent);
+    }
+    .stat-card:nth-child(2) .stat-num { color: var(--accent2); }
+    .stat-label { font-size: 0.85rem; color: var(--muted); margin-top: 0.2rem; }
+
+    /* ── SECTIONS ── */
+    section { padding: 6rem 3rem; }
+    .section-label {
+      font-size: 0.75rem; font-weight: 500; letter-spacing: 0.12em;
+      text-transform: uppercase; color: var(--accent); margin-bottom: 0.5rem;
+    }
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 3.5vw, 3rem); font-weight: 900;
+      margin-bottom: 3rem; max-width: 600px;
+    }
+    .section-title em { font-style: italic; color: var(--accent2); }
+
+    /* ── SKILLS ── */
+    #skills { background: var(--ink); color: var(--cream); }
+    #skills .section-label { color: var(--accent); }
+    #skills .section-title { color: var(--cream); }
+    .skills-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.5rem;
+    }
+    .skill-item {
+      border: 1px solid rgba(255,255,255,0.1);
+      padding: 1.8rem; position: relative; overflow: hidden;
+      transition: border-color 0.2s;
+    }
+    .skill-item:hover { border-color: var(--accent); }
+    .skill-icon { font-size: 2rem; margin-bottom: 1rem; }
+    .skill-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem; font-weight: 700; margin-bottom: 0.5rem;
+    }
+    .skill-desc { font-size: 0.85rem; color: rgba(245,240,232,0.6); line-height: 1.6; }
+    .skill-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 1rem; }
+    .skill-tag {
+      font-size: 0.7rem; padding: 0.2rem 0.6rem;
+      background: rgba(200,112,42,0.2); color: var(--accent);
+      border: 1px solid rgba(200,112,42,0.3); border-radius: 2px;
+    }
+
+    /* ── WORK SAMPLES ── */
+    #samples { background: var(--cream); }
+    .samples-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+    }
+    .sample-card {
+      background: var(--card); border: 1px solid var(--warm);
+      overflow: hidden; transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .sample-card:hover { transform: translateY(-4px); box-shadow: 0 12px 32px rgba(0,0,0,0.1); }
+    .sample-top {
+      padding: 2rem; border-bottom: 1px solid var(--warm);
+      background: linear-gradient(135deg, var(--warm), var(--cream));
+    }
+    .sample-badge {
+      display: inline-block; font-size: 0.7rem; font-weight: 500;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      padding: 0.2rem 0.6rem; margin-bottom: 0.8rem;
+    }
+    .badge-doc { background: #e8f4e8; color: #2a6b2a; border: 1px solid #c8e8c8; }
+    .badge-admin { background: #e8f0f8; color: var(--accent2); border: 1px solid #c8dce8; }
+    .badge-data { background: #f8f0e8; color: var(--accent); border: 1px solid #e8dcc8; }
+    .sample-icon { font-size: 2.5rem; margin-bottom: 0.5rem; }
+    .sample-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem; font-weight: 700;
+    }
+    .sample-body { padding: 1.5rem; }
+    .sample-desc { font-size: 0.88rem; color: var(--muted); line-height: 1.7; margin-bottom: 1rem; }
+    .sample-preview {
+      background: var(--cream); border: 1px solid var(--warm);
+      padding: 1rem; font-size: 0.78rem; font-family: monospace;
+      color: var(--ink); line-height: 1.7; border-radius: 2px;
+      white-space: pre-wrap;
+    }
+
+    /* ── PROJECTS ── */
+    #projects { background: var(--warm); }
+    .project-card {
+      background: var(--card); padding: 2.5rem;
+      border-left: 5px solid var(--accent); margin-bottom: 2rem;
+      display: grid; grid-template-columns: 1fr auto; gap: 2rem;
+      align-items: start;
+    }
+    .project-card:nth-child(2) { border-color: var(--accent2); }
+    .project-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem; font-weight: 700; margin-bottom: 0.5rem;
+    }
+    .project-meta { font-size: 0.8rem; color: var(--accent); font-weight: 500; margin-bottom: 0.8rem; text-transform: uppercase; letter-spacing: 0.05em; }
+    .project-desc { font-size: 0.9rem; color: var(--muted); line-height: 1.7; }
+    .project-tools { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 1rem; }
+    .project-tool {
+      font-size: 0.75rem; padding: 0.3rem 0.7rem;
+      background: var(--cream); border: 1px solid var(--warm);
+      color: var(--ink); font-weight: 500;
+    }
+    .project-result {
+      text-align: right; min-width: 140px;
+    }
+    .result-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.5rem; font-weight: 900; color: var(--accent); display: block;
+    }
+    .project-card:nth-child(2) .result-num { color: var(--accent2); }
+    .result-label { font-size: 0.78rem; color: var(--muted); }
+
+    /* ── TOOLS ── */
+    #tools { background: var(--cream); }
+    .tools-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+      gap: 1rem;
+    }
+    .tool-item {
+      border: 1.5px solid var(--warm); padding: 1.2rem;
+      text-align: center; transition: all 0.2s; background: var(--card);
+    }
+    .tool-item:hover { border-color: var(--accent); background: var(--cream); }
+    .tool-emoji { font-size: 1.8rem; margin-bottom: 0.5rem; }
+    .tool-name { font-size: 0.85rem; font-weight: 500; }
+    .tool-cat { font-size: 0.72rem; color: var(--muted); margin-top: 0.2rem; }
+
+    /* ── CONTACT ── */
+    #contact {
+      background: var(--ink); color: var(--cream);
+      text-align: center;
+    }
+    #contact .section-title { color: var(--cream); max-width: 100%; }
+    #contact .section-label { color: var(--accent); }
+    .contact-sub { color: rgba(245,240,232,0.6); max-width: 480px; margin: 0 auto 2.5rem; line-height: 1.7; }
+    .contact-info { display: flex; justify-content: center; gap: 3rem; flex-wrap: wrap; margin-bottom: 3rem; }
+    .contact-item { text-align: center; }
+    .contact-icon { font-size: 1.5rem; margin-bottom: 0.5rem; }
+    .contact-label { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--accent); margin-bottom: 0.3rem; }
+    .contact-val { font-size: 0.9rem; }
+    .availability {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      background: rgba(200,112,42,0.15); border: 1px solid rgba(200,112,42,0.3);
+      padding: 0.6rem 1.2rem; font-size: 0.85rem;
+    }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: #4caf50; animation: pulse 1.5s infinite; }
+    @keyframes pulse { 0%,100% { opacity:1; } 50% { opacity:0.4; } }
+
+    /* ── FOOTER ── */
+    footer {
+      background: #111; color: rgba(245,240,232,0.4);
+      text-align: center; padding: 1.5rem;
+      font-size: 0.78rem;
+    }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      nav { padding: 1rem 1.5rem; }
+      .nav-links { gap: 1rem; }
+      .hero { grid-template-columns: 1fr; padding: 7rem 1.5rem 3rem; gap: 2rem; }
+      .hero::before { display: none; }
+      section { padding: 4rem 1.5rem; }
+      .project-card { grid-template-columns: 1fr; }
+      .project-result { text-align: left; }
+      .contact-info { gap: 2rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Your Name</div>
+  <ul class="nav-links">
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#samples">Samples</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#tools">Tools</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-text">
+    <div class="hero-tag">Open to Remote Opportunities</div>
+    <h1>Remote Admin<br/>&amp; <span>Documentation</span><br/>Specialist</h1>
+    <p>Organized, detail-driven, and remote-ready. I help teams stay structured — from clean documentation and test scenarios to Excel reporting and seamless scheduling.</p>
+    <div class="hero-btns">
+      <a href="#samples" class="btn btn-primary">View My Work</a>
+      <a href="#contact" class="btn btn-outline">Get in Touch</a>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="stat-card">
+      <div class="stat-num">3+</div>
+      <div class="stat-label">Years of Admin & Documentation Experience</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num">100%</div>
+      <div class="stat-label">Remote Work Ready</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num">5K+</div>
+      <div class="stat-label">Excel Rows Validated for Student Reports</div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-label">What I Bring</div>
+  <div class="section-title">Core <em>Skills</em></div>
+  <div class="skills-grid">
+    <div class="skill-item">
+      <div class="skill-icon">📄</div>
+      <div class="skill-name">Technical Documentation</div>
+      <div class="skill-desc">Writing clear, structured user manuals and system documentation that anyone can follow.</div>
+      <div class="skill-tags">
+        <span class="skill-tag">User Manuals</span>
+        <span class="skill-tag">System Docs</span>
+        <span class="skill-tag">SOP Writing</span>
+      </div>
+    </div>
+    <div class="skill-item">
+      <div class="skill-icon">🧪</div>
+      <div class="skill-name">Test Scenario Creation</div>
+      <div class="skill-desc">Designing structured test cases that ensure applications perform as expected before launch.</div>
+      <div class="skill-tags">
+        <span class="skill-tag">Test Cases</span>
+        <span class="skill-tag">QA Support</span>
+        <span class="skill-tag">UAT</span>
+      </div>
+    </div>
+    <div class="skill-item">
+      <div class="skill-icon">📊</div>
+      <div class="skill-name">Excel Data Validation</div>
+      <div class="skill-desc">Managing and validating large datasets using advanced Excel functions to produce accurate reports.</div>
+      <div class="skill-tags">
+        <span class="skill-tag">VLOOKUP</span>
+        <span class="skill-tag">IF / SUMIF</span>
+        <span class="skill-tag">Data Cleaning</span>
+      </div>
+    </div>
+    <div class="skill-item">
+      <div class="skill-icon">📅</div>
+      <div class="skill-name">Remote Administration</div>
+      <div class="skill-desc">Keeping remote teams organized through meeting coordination, minutes, and follow-ups.</div>
+      <div class="skill-tags">
+        <span class="skill-tag">Scheduling</span>
+        <span class="skill-tag">Meeting Minutes</span>
+        <span class="skill-tag">Coordination</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WORK SAMPLES -->
+<section id="samples">
+  <div class="section-label">Portfolio</div>
+  <div class="section-title">Work <em>Samples</em></div>
+  <div class="samples-grid">
+
+    <!-- User Manual -->
+    <div class="sample-card">
+      <div class="sample-top">
+        <span class="sample-badge badge-doc">Documentation</span>
+        <div class="sample-icon">📖</div>
+        <div class="sample-title">User Manual — Leave Request System</div>
+      </div>
+      <div class="sample-body">
+        <p class="sample-desc">A clear, step-by-step manual written for non-technical end users of an internal HR leave management application.</p>
+        <div class="sample-preview">## How to Submit a Leave Request
+
+1. Log in to the HR Portal at hr.company.com
+2. Click "Leave Management" on the left sidebar
+3. Select "New Request"
+4. Fill in the following fields:
+   - Leave Type (Annual / Sick / Emergency)
+   - Start Date and End Date
+   - Reason (optional)
+5. Click "Submit for Approval"
+6. You will receive an email 
+   confirmation within 1 business day.
+
+⚠️ Note: Requests must be submitted
+at least 3 days in advance.</div>
+      </div>
+    </div>
+
+    <!-- Test Scenario -->
+    <div class="sample-card">
+      <div class="sample-top">
+        <span class="sample-badge badge-doc">QA / Testing</span>
+        <div class="sample-icon">🧪</div>
+        <div class="sample-title">Test Scenarios — Login Module</div>
+      </div>
+      <div class="sample-body">
+        <p class="sample-desc">Structured test scenarios covering positive and negative cases for a web application login feature.</p>
+        <div class="sample-preview">TC-001 | Valid Login
+Input:  Correct username + password
+Expect: Redirect to dashboard ✅
+
+TC-002 | Wrong Password
+Input:  Correct username, wrong pw
+Expect: Error message shown ✅
+
+TC-003 | Empty Fields
+Input:  Submit with no input
+Expect: Validation warning shown ✅
+
+TC-004 | Locked Account
+Input:  3 failed attempts
+Expect: Account locked message ✅
+
+TC-005 | Forgot Password Link
+Input:  Click "Forgot Password"
+Expect: Reset email sent ✅</div>
+      </div>
+    </div>
+
+    <!-- Meeting Minutes -->
+    <div class="sample-card">
+      <div class="sample-top">
+        <span class="sample-badge badge-admin">Admin</span>
+        <div class="sample-icon">📝</div>
+        <div class="sample-title">Meeting Minutes — Weekly Sync</div>
+      </div>
+      <div class="sample-body">
+        <p class="sample-desc">A clean meeting minutes template capturing decisions, action items, and owners for a remote team weekly sync.</p>
+        <div class="sample-preview">📅 Date: [Date] | 10:00 AM via Zoom
+👥 Attendees: [Name 1], [Name 2]...
+
+AGENDA ITEMS DISCUSSED:
+1. Project status update
+   → On track for deadline
+2. New client onboarding process
+   → SOP draft needed by Friday
+
+ACTION ITEMS:
+[ ] Draft onboarding SOP — [Name]
+    Due: [Date]
+[ ] Share updated timeline — [Name]
+    Due: [Date]
+
+Next meeting: [Date] @ 10:00 AM</div>
+      </div>
+    </div>
+
+    <!-- Excel Report -->
+    <div class="sample-card">
+      <div class="sample-top">
+        <span class="sample-badge badge-data">Data / Excel</span>
+        <div class="sample-icon">📊</div>
+        <div class="sample-title">Excel Data Validation — Student Report</div>
+      </div>
+      <div class="sample-body">
+        <p class="sample-desc">Validated and compiled student grade data from multiple source sheets into a single clean report using Excel functions.</p>
+        <div class="sample-preview">Approach used:
+
+=VLOOKUP(A2, StudentDB!A:F, 3, 0)
+→ Pull student name from database
+
+=IF(G2>=75, "PASS", "FAIL")
+→ Auto-grade based on score
+
+=SUMIF(B:B, "Grade 10", D:D)
+→ Total scores per grade level
+
+=IFERROR(VLOOKUP(...),"Not Found")
+→ Handle missing student records
+
+Result: Clean report with 5,000+
+rows, zero manual errors.</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-label">Experience Highlights</div>
+  <div class="section-title">Key <em>Projects</em></div>
+
+  <div class="project-card">
+    <div>
+      <div class="project-meta">Documentation & QA</div>
+      <div class="project-title">Application User Manual & Test Scenarios</div>
+      <p class="project-desc">Wrote comprehensive user manuals for an internal web application used across multiple departments. Covered all user roles with step-by-step instructions and screenshots. Also designed test scenarios for UAT, including edge cases and error states, helping the team catch issues before launch.</p>
+      <div class="project-tools">
+        <span class="project-tool">MS Word</span>
+        <span class="project-tool">Google Docs</span>
+        <span class="project-tool">Test Case Templates</span>
+        <span class="project-tool">UAT</span>
+      </div>
+    </div>
+    <div class="project-result">
+      <span class="result-num">2</span>
+      <div class="result-label">Full manuals delivered on time</div>
+    </div>
+  </div>
+
+  <div class="project-card">
+    <div>
+      <div class="project-meta">Data Management & Remote Admin</div>
+      <div class="project-title">Student Report System — Excel Validation</div>
+      <p class="project-desc">Managed and validated a large Excel dataset containing student records across multiple grade levels. Used VLOOKUP, SUMIF, IF, and IFERROR functions to automate data cross-referencing, flag errors, and generate clean final reports. Also handled scheduling, meeting coordination, and minutes for the project team remotely.</p>
+      <div class="project-tools">
+        <span class="project-tool">Microsoft Excel</span>
+        <span class="project-tool">VLOOKUP</span>
+        <span class="project-tool">SUMIF / IF</span>
+        <span class="project-tool">Zoom</span>
+        <span class="project-tool">Google Calendar</span>
+      </div>
+    </div>
+    <div class="project-result">
+      <span class="result-num">5K+</span>
+      <div class="result-label">Rows validated accurately</div>
+    </div>
+  </div>
+</section>
+
+<!-- TOOLS -->
+<section id="tools">
+  <div class="section-label">Tech Stack</div>
+  <div class="section-title">Tools I <em>Use</em></div>
+  <div class="tools-grid">
+    <div class="tool-item">
+      <div class="tool-emoji">📊</div>
+      <div class="tool-name">Microsoft Excel</div>
+      <div class="tool-cat">Data & Reports</div>
+    </div>
+    <div class="tool-item">
+      <div class="tool-emoji">📄</div>
+      <div class="tool-name">MS Word</div>
+      <div class="tool-cat">Documentation</div>
+    </div>
+    <div class="tool-item">
+      <div class="tool-emoji">📑</div>
+      <div class="tool-name">Google Docs</div>
+      <div class="tool-cat">Collaboration</div>
+    </div>
+    <div class="tool-item">
+      <div class="tool-emoji">📅</div>
+      <div class="tool-name">Google Calendar</div>
+      <div class="tool-cat">Scheduling</div>
+    </div>
+    <div class="tool-item">
+      <div class="tool-emoji">🎥</div>
+      <div class="tool-name">Zoom</div>
+      <div class="tool-cat">Remote Meetings</div>
+    </div>
+    <div class="tool-item">
+      <div class="tool-emoji">💬</div>
+      <div class="tool-name">Slack / Teams</div>
+      <div class="tool-cat">Communication</div>
+    </div>
+    <div class="tool-item">
+      <div class="tool-emoji">📂</div>
+      <div class="tool-name">Google Drive</div>
+      <div class="tool-cat">File Management</div>
+    </div>
+    <div class="tool-item">
+      <div class="tool-emoji">✅</div>
+      <div class="tool-name">Trello / Notion</div>
+      <div class="tool-cat">Task Tracking</div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-label">Let's Work Together</div>
+  <div class="section-title">Get in <em>Touch</em></div>
+  <p class="contact-sub">I'm actively looking for remote admin, documentation, or data support roles. Feel free to reach out — I'd love to connect!</p>
+  <div class="contact-info">
+    <div class="contact-item">
+      <div class="contact-icon">📧</div>
+      <div class="contact-label">Email</div>
+      <div class="contact-val">yourname@email.com</div>
+    </div>
+    <div class="contact-item">
+      <div class="contact-icon">💼</div>
+      <div class="contact-label">LinkedIn</div>
+      <div class="contact-val">linkedin.com/in/yourname</div>
+    </div>
+    <div class="contact-item">
+      <div class="contact-icon">🌍</div>
+      <div class="contact-label">Timezone</div>
+      <div class="contact-val">GMT+7 · Flexible</div>
+    </div>
+  </div>
+  <div class="availability">
+    <span class="dot"></span>
+    Available for Remote Work — Immediately
+  </div>
+</section>
+
+<footer>
+  &copy; 2026 Your Name · Remote Admin & Documentation Specialist
+</footer>
+
+</body>
+</html>
